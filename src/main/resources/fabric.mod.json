@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "ecofauna",
+  "version": "${version}",
+  "name": "EcoFauna",
+  "description": "Ecología y fauna con memoria y aprendizaje",
+  "authors": ["Alondra Janeth Salazar Martínez"],
+  "environment": "*",
+  "entrypoints": {
+    "main": ["mx.escuela.ecofauna.juego.EcoFaunaMod"]
+  },
+  "mixins": ["ecofauna.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

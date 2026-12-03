@@ -1,0 +1,14 @@
+# Control de dependencias y versiones: TODAS las versiones se cambian aquí.
+[versions]
+minecraft = "1.21.1"
+fabric-loader = "0.16.14"
+fabric-api = "0.116.18+1.21.1"
+loom = "1.11-SNAPSHOT"
+
+[libraries]
+minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+
+[plugins]
+loom = { id = "fabric-loom", version.ref = "loom" }

@@ -1,0 +1,43 @@
+plugins {
+    alias(libs.plugins.loom)
+}
+
+version = project.mod_version
+group = project.maven_group
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft libs.minecraft
+    mappings loom.officialMojangMappings()
+    modImplementation libs.fabric.loader
+    modImplementation libs.fabric.api
+    // Gson ya viene incluido con Minecraft y Ollama se llama con java.net.http (JDK).
+}
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+// Pruebas de la lógica de IA, sin abrir Minecraft:  gradlew pruebas
+tasks.register('pruebas', JavaExec) {
+    group = 'verification'
+    description = 'Ejecuta los escenarios de prueba de EcoFauna'
+    classpath = sourceSets.test.runtimeClasspath + sourceSets.main.compileClasspath
+    mainClass = 'mx.escuela.ecofauna.PruebasEcoFauna'
+}
+tasks.named('check') { dependsOn 'pruebas' }
